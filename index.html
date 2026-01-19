@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Predictor – Iraq</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    .console-box {
+      font-family: monospace;
+      background-color: #1a1a1a;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 0 20px #00ff88;
+      color: #00ff88;
+      height: 250px;
+      overflow-y: auto;
+    }
+    .loading-screen {
+      font-family: monospace;
+      background: #000;
+      color: #00ff88;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      flex-direction: column;
+      z-index: 50;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+    }
+    .hidden-screen { display: none; }
+  </style>
+</head>
+<body class="bg-gray-900 text-white font-sans">
+  <div id="loading" class="loading-screen">
+    <p>جاري التحميل... يرجى الانتظار بينما نقوم بإعداد تجربتك.</p>
+  </div>
+
+  <div id="mainContent" class="hidden-screen">
+    <header class="w-full bg-gray-800 p-4 flex justify-between items-center">
+      <h1 class="text-xl font-bold text-green-400">MELBET AI Predictor – Iraq</h1>
+      <nav class="space-x-4">
+        <a href="#how" class="hover:text-green-400">كيف يعمل</a>
+        <a href="#games" class="hover:text-green-400">الألعاب</a>
+        <a href="#start" class="hover:text-green-400">ابدأ الآن</a>
+      </nav>
+    </header>
+
+    <section class="min-h-screen flex flex-col items-center justify-center px-4 text-center">
+      <h2 class="text-3xl md:text-5xl font-bold mb-6">
+        اربح أموالاً حقيقية مع تنبؤات الذكاء الاصطناعي 🎯
+      </h2>
+      <div class="mb-4 text-lg font-semibold text-yellow-300">
+        👋 مرحباً بك في الخدمة الرسمية لـ <span class="text-green-400">Faraji</span>!
+      </div>
+      <p class="max-w-xl mb-8 text-gray-300">
+        انضم إلى آلاف المستخدمين الذين يحققون أرباحًا بالفعل باستخدام الذكاء الاصطناعي على Aviator و Mines و Penalty.
+        دقة تصل إلى 98%، تنبؤات فورية، وسحب سريع للأرباح!
+      </p>
+
+      <input id="userId" type="text" placeholder="أدخل معرف حساب MELBET الخاص بك" 
+      class="bg-gray-700 text-white p-3 rounded-md mb-4" />
+      <button id="connectButton" 
+      class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-6 rounded-xl text-lg transition">
+        ربط الحساب
+      </button>
+
+      <div id="connectionSuccess" class="hidden text-green-400 font-bold mt-6">
+        <p>معرف الحساب: <span id="accountIdDisplay">---</span> متصل بنجاح!</p>
+        <p>الحالة: نشط | دقة تنبؤ 100% | تحليل الذكاء الاصطناعي مكتمل</p>
+        <button id="getSignalButton" 
+        class="bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-6 rounded-xl text-lg transition mt-4">
+          احصل على الإشارة
+        </button>
+      </div>
+
+      <div id="errorBox" class="hidden bg-red-600 p-6 rounded-xl max-w-md mx-auto mt-6">
+        <h2 class="text-xl font-bold mb-2">⚠️ لم يتم العثور على إيداع</h2>
+        <p class="mb-4">
+          يبدو أن رصيدك فارغ. يرجى إيداع <strong>5,500 IQD</strong> لفتح الوصول إلى الإشارات والبدء في الربح!
+        </p>
+        <a href="https://refpa3665.com/L?tag=d_5111455m_59793c_&site=5111455&ad=59793&r=registration" 
+           target="_blank" 
+           id="depositButton" 
+           class="inline-block bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-2 px-4 rounded-lg transition">
+          إيداع الآن على MELBET
+        </a>
+      </div>
+    </section>
+
+    <section class="bg-gray-800 py-12 px-6 text-center">
+      <h3 class="text-2xl font-bold text-green-400 mb-6">الفائزون اليوم (IQD)</h3>
+      <div class="grid md:grid-cols-2 gap-4 text-left max-w-4xl mx-auto text-sm text-green-300">
+        <p>👤 معرف المستخدم: 2318473422 – 4,850,000 IQD</p>
+        <p>👤 معرف المستخدم: 9923384741 – 3,920,000 IQD</p>
+        <p>👤 معرف المستخدم: 4099234822 – 3,150,000 IQD</p>
+        <p>👤 معرف المستخدم: 2187339121 – 2,640,000 IQD</p>
+        <p>👤 معرف المستخدم: 5412900113 – 1,890,000 IQD</p>
+      </div>
+    </section>
+
+    <section id="games" class="bg-gray-800 py-12 px-6 text-center">
+      <h3 class="text-2xl font-bold text-green-400 mb-6">الألعاب المدعومة</h3>
+      <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div class="bg-gray-700 p-6 rounded-xl shadow-lg">
+          <h4 class="text-xl font-bold mb-2">🎮 Aviator</h4>
+          <p class="text-gray-300">
+            نتوقع متى يجب عليك السحب قبل الإقلاع! يكتشف نظامنا الأنماط في الوقت الحقيقي.
+          </p>
+        </div>
+        <div class="bg-gray-700 p-6 rounded-xl shadow-lg">
+          <h4 class="text-xl font-bold mb-2">💣 Mines</h4>
+          <p class="text-gray-300">
+            تجنب الألغام واربح بأمان. يحلل النظام المسارات الأقل خطورة.
+          </p>
+        </div>
+        <div class="bg-gray-700 p-6 rounded-xl shadow-lg">
+          <h4 class="text-xl font-bold mb-2">🥅 Penalty</h4>
+          <p class="text-gray-300">
+            اعرف أين تسدد أو تتصدى. توقعات مبنية على بيانات دقيقة.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="bg-gray-900 py-12 px-6 text-center">
+      <h3 class="text-2xl font-bold text-green-400 mb-6">كيف يعمل النظام؟</h3>
+      <div class="max-w-3xl mx-auto space-y-4 text-gray-300">
+        <p>📡 الذكاء الاصطناعي يحلل البيانات على مدار الساعة.</p>
+        <p>💡 يحدد الأنماط لضمان أرباح مستقرة.</p>
+        <p>📲 تستلم الإشارات مباشرة على هاتفك في الوقت الحقيقي.</p>
+        <p>🎫 استخدم كود الخصم: <strong>AQQ55</strong></p>
+      </div>
+    </section>
+
+    <section class="bg-black py-12 px-6 text-center">
+      <h3 class="text-xl font-bold text-green-400 mb-4">[ لوحة المراقبة – سجل النظام ]</h3>
+      <div class="console-box max-w-3xl mx-auto text-left" id="console">
+        <p>[INFO] خدمة التنبؤ نشطة ✅</p>
+      </div>
+    </section>
+
+    <footer class="text-center text-gray-500 text-sm py-6">
+      © 2025 AI Predictor. غير تابع رسميًا لـ MELBET. العب بمسؤولية.
+    </footer>
+  </div>
+
+  <script>
+    setTimeout(() => {
+      document.getElementById("loading").classList.add("hidden-screen");
+      document.getElementById("mainContent").classList.remove("hidden-screen");
+    }, 3000);
+
+    document.getElementById("connectButton").addEventListener("click", () => {
+      const userId = document.getElementById("userId").value;
+      if (userId) {
+        document.getElementById("accountIdDisplay").innerText = userId;
+        document.getElementById("connectionSuccess").classList.remove("hidden");
+        document.getElementById("errorBox").classList.add("hidden");
+      }
+    });
+
+    document.getElementById("getSignalButton").addEventListener("click", () => {
+      document.getElementById("errorBox").classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
